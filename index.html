@@ -896,15 +896,67 @@
       padding: 14px; font-size: 14px; color: #555;
       line-height: 1.5; min-height: 60px;
     }
-    .move-banner-img {
-      width: 100%; border-radius: 12px; overflow: hidden;
-      background: #303790; padding: 30px 20px;
-      text-align: center; color: #f5d76e;
+        .move-banner-img {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #2b2f7a;
+      padding: 0;
+      text-align: center;
+      color: #f5d76e;
+      cursor: pointer;
+      position: relative;
+      min-height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .move-banner-img i.fa-solid { font-size: 48px; display: block; margin-bottom: 10px; }
-    .move-banner-img h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+    .move-banner-placeholder {
+      width: 100%;
+      padding: 20px 20px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    .move-banner-tr14 {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #f5d76e;
+      letter-spacing: 0.5px;
+    }
+    .move-banner-garuda {
+      width: 62px;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 8px;
+      filter: brightness(0) saturate(100%) invert(85%) sepia(45%) saturate(500%) hue-rotate(350deg) brightness(95%) contrast(90%);
+    }
+    .move-banner-img h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #f5d76e;
+    }
     .move-banner-img p {
-      font-size: 11px; display: flex; justify-content: center; gap: 30px;
+      font-size: 11px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      color: #f5d76e;
+      margin: 0;
+    }
+    .move-banner-uploaded {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
     }
   </style>
 </head>
@@ -923,6 +975,7 @@
   <input type="file" id="uploadAvatar" accept="image/*" onchange="handleImageUpload(event, 'avatar')">
   <input type="file" id="uploadIdFront" accept="image/*" onchange="handleImageUpload(event, 'front')">
   <input type="file" id="uploadIdBack" accept="image/*" onchange="handleImageUpload(event, 'back')">
+  <input type="file" id="uploadMoveBanner" accept="image/*" onchange="handleImageUpload(event, 'moveBanner')">
 
   <div class="app-container">
     <button class="reset-btn" onclick="resetImages()" title="ล้างรูปภาพทั้งหมด"><i class="fa-solid fa-trash-can"></i></button>
@@ -1576,10 +1629,14 @@
         <div class="move-status-label">สถานะ :</div>
         <div class="move-status-box" id="moveStatusBox">กรุณาระบุเลขประจำตัวประชาชนเจ้าบ้าน (ย้ายเข้า)</div>
       </div>
-      <div class="move-banner-img">
-        <i class="fa-solid fa-dove"></i>
-        <h3>สำมะโนประชากร</h3>
-        <p><span>กรมการปกครอง</span><span>กระทรวงมหาดไทย</span></p>
+            <div class="move-banner-img" onclick="document.getElementById('uploadMoveBanner').click()">
+        <div id="moveBannerPlaceholder" class="move-banner-placeholder">
+          <span class="move-banner-tr14">ท.ร.14</span>
+          <img src="watermark.png" alt="ครุฑ" class="move-banner-garuda">
+          <h3>สำเนาทะเบียนบ้าน</h3>
+          <p><span>กรมการปกครอง</span><span>กระทรวงมหาดไทย</span></p>
+        </div>
+        <img src="" alt="สำเนาทะเบียนบ้าน" class="move-banner-uploaded" id="moveBannerImg" style="display: none;">
       </div>
     </div>
   </div>
@@ -2139,11 +2196,24 @@
             img.style.display = 'block';
             document.getElementById('backUploadPrompt').style.display = 'none';
             hasBackImage = true;
+          } else if (type === 'moveBanner') {
+            const img = document.getElementById('moveBannerImg');
+            const ph = document.getElementById('moveBannerPlaceholder');
+            if (img) { img.src = imageUrl; img.style.display = 'block'; }
+            if (ph) { ph.style.display = 'none'; }
+          
           } else if (SLOT_TYPES.includes(type)) {
             setSlotImage(type, imageUrl);
           }
 
           try { localStorage.setItem('thaid_' + type, imageUrl); } catch (err) { console.warn(err); }
+                const savedMoveBanner = localStorage.getItem('thaid_moveBanner');
+      if (savedMoveBanner) {
+        const img = document.getElementById('moveBannerImg');
+        const ph = document.getElementById('moveBannerPlaceholder');
+        if (img) { img.src = savedMoveBanner; img.style.display = 'block'; }
+        if (ph) { ph.style.display = 'none'; }
+      }
           syncClones();
         };
         reader.readAsDataURL(file);
@@ -2153,7 +2223,7 @@
 
     function resetImages() {
       if (confirm('คุณต้องการล้างรูปภาพทั้งหมดและเริ่มต้นใหม่หรือไม่?')) {
-        ['avatar', 'front', 'back', ...SLOT_TYPES].forEach(k => localStorage.removeItem('thaid_' + k));
+        ['avatar', 'front', 'back', 'moveBanner', ...SLOT_TYPES].forEach(k => localStorage.removeItem('thaid_' + k));
         location.reload();
       }
     }
