@@ -3098,7 +3098,10 @@ function closeSubPage(pageId) {
   if (resetBtn) resetBtn.style.opacity = '1';
 }
 
-function openCheckRequest() { openSubPage('page-check-request'); }
+function openCheckRequest() { 
+  alert('DEBUG: openCheckRequest called');
+  openSubPage('page-check-request'); 
+}
 function openCertifyDoc()   { openSubPage('page-certify-doc'); }
 function openMoveAddress()  { openSubPage('page-move-address'); resetMoveRequest(); }
 
