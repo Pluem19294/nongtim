@@ -1513,6 +1513,83 @@
   justify-content: center;
   gap: 30px;
 }
+/* ===== 3 หน้าย่อย ===== */
+.sub-page {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #ffffff;
+  z-index: 700;
+  flex-direction: column;
+  font-family: 'LINE Seed Sans TH', 'Prompt', sans-serif;
+}
+.sub-page.active { display: flex !important; }
+.sub-header {
+  background: #303790;
+  padding: calc(env(safe-area-inset-top) + 15px) 20px 20px 20px;
+  display: flex; align-items: center; position: relative; z-index: 10;
+  border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+}
+.sub-back-btn {
+  width: 44px; height: 44px; background: rgba(0,0,0,0.2); border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  color: white; font-size: 20px; border: none; cursor: pointer;
+}
+.sub-title {
+  flex: 1; text-align: center; color: white;
+  font-size: 18px; font-weight: 600; padding-right: 44px;
+}
+.sub-content {
+  flex: 1;
+  padding: 24px 20px calc(100px + env(safe-area-inset-bottom)) 20px;
+  overflow-y: auto;
+}
+.sub-center-title { text-align: center; font-size: 18px; font-weight: 600; color: #333; margin-bottom: 20px; }
+.sub-profile-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; }
+.sub-profile-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background-size: cover; background-position: center;
+  background-color: #e2e8f0; border: 1px solid #ddd; flex-shrink: 0;
+}
+.sub-profile-name { font-size: 16px; font-weight: 600; color: #222; line-height: 1.4; }
+.sub-greeting-box {
+  display: flex; align-items: center; gap: 12px;
+  background: #f1f3f5; border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 16px;
+}
+.sub-greeting-emoji { font-size: 24px; flex-shrink: 0; }
+.sub-greeting-text h4 { font-size: 14px; font-weight: 600; color: #222; margin-bottom: 2px; }
+.sub-greeting-text p { font-size: 13px; color: #555; }
+.sub-list-box { background: #f1f3f5; border-radius: 12px; padding: 4px 16px; margin-bottom: 16px; }
+.sub-list-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #e0e3e7; }
+.sub-list-item:last-child { border-bottom: none; }
+.sub-list-icon {
+  width: 32px; height: 32px;
+  display: flex; justify-content: center; align-items: center;
+  color: #6b7280; font-size: 20px; flex-shrink: 0;
+}
+.sub-list-icon.blue { color: #3b82f6; }
+.sub-list-text h4 { font-size: 15px; font-weight: 500; color: #333; margin-bottom: 2px; }
+.sub-list-text p { font-size: 13px; color: #777; }
+.sub-section-label { font-size: 15px; font-weight: 600; color: #303790; margin-bottom: 10px; padding-left: 4px; }
+.sub-cert-item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #e0e3e7; }
+.sub-cert-item:last-child { border-bottom: none; }
+.sub-copyright { text-align: right; font-size: 12px; color: #999; line-height: 1.6; margin-top: 10px; }
+.sub-copyright .version { display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
+.move-card { background: #ffffff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 0 0 20px 0; margin-bottom: 16px; overflow: hidden; }
+.move-card-banner { background: #303790; color: white; text-align: center; font-size: 16px; font-weight: 600; padding: 16px 10px; margin: 12px; border-radius: 4px; }
+.move-label { font-size: 14px; color: #303790; font-weight: 500; margin: 0 16px 10px 16px; }
+.move-input { width: calc(100% - 32px); margin: 0 16px 16px 16px; padding: 12px 14px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; font-family: inherit; outline: none; }
+.move-input:focus { border-color: #303790; }
+.move-btn-row { margin: 0 16px 12px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.move-btn-send { background: #d1d5db; color: #6b7280; border: none; padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.move-btn-new { background: #ffffff; color: #303790; border: 1px solid #303790; padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.move-status-label { font-size: 14px; color: #303790; margin: 0 16px 10px 16px; }
+.move-status-box { margin: 0 16px; background: #e5e7eb; border-radius: 6px; padding: 14px; font-size: 14px; color: #555; line-height: 1.5; min-height: 60px; }
+.move-banner-img { width: 100%; border-radius: 12px; overflow: hidden; background: #303790; padding: 30px 20px; text-align: center; color: #f5d76e; }
+.move-banner-img i.fa-solid { font-size: 48px; display: block; margin-bottom: 10px; }
+.move-banner-img h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+.move-banner-img p { font-size: 11px; display: flex; justify-content: center; gap: 30px; }
 
   </style>
 </head>
@@ -2356,6 +2433,111 @@
         </div>
       </div>
     </div>
+    <!-- ตรวจสอบคำขอ -->
+<div id="page-check-request" class="sub-page">
+  <div class="sub-header">
+    <button class="sub-back-btn" onclick="closeSubPage('page-check-request')"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="sub-title">ตรวจสอบคำขอ</div>
+  </div>
+  <div class="sub-content">
+    <div class="sub-center-title">ตรวจสอบคำขอทางออนไลน์</div>
+    <div class="sub-profile-row">
+      <div class="sub-profile-avatar" id="checkReqAvatar"></div>
+      <div class="sub-profile-name" id="checkReqName">นาย สมชาย ใจดี</div>
+    </div>
+    <div class="sub-greeting-box">
+      <div class="sub-greeting-emoji">😊</div>
+      <div class="sub-greeting-text">
+        <h4>สวัสดีครับ</h4>
+        <p>ขอให้วันนี้เป็นวันที่ดีและสดใสทั้งวันนะครับ</p>
+      </div>
+    </div>
+    <div class="sub-list-box">
+      <div class="sub-list-item">
+        <div class="sub-list-icon"><i class="fa-regular fa-copy"></i></div>
+        <div class="sub-list-text"><h4>การคัดรับรองเอกสาร</h4><p>ไม่มีรายการ</p></div>
+      </div>
+      <div class="sub-list-item">
+        <div class="sub-list-icon"><i class="fa-solid fa-user-pen"></i></div>
+        <div class="sub-list-text"><h4>การแก้ไขรายการบุคคล</h4><p>ไม่มีรายการ</p></div>
+      </div>
+      <div class="sub-list-item">
+        <div class="sub-list-icon"><i class="fa-solid fa-house-chimney"></i></div>
+        <div class="sub-list-text"><h4>การแจ้งย้ายที่อยู่</h4><p>ไม่มีรายการ</p></div>
+      </div>
+    </div>
+    <div class="sub-copyright">
+      <div>สงวนลิขสิทธิ์ © 2566</div>
+      <div>สำนักบริหารการทะเบียน กรมการปกครอง</div>
+      <div class="version"><i class="fa-solid fa-mobile-screen-button"></i> 2.2.4</div>
+    </div>
+  </div>
+</div>
+
+<!-- การรับรองเอกสาร -->
+<div id="page-certify-doc" class="sub-page">
+  <div class="sub-header">
+    <button class="sub-back-btn" onclick="closeSubPage('page-certify-doc')"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="sub-title">การรับรองเอกสาร</div>
+  </div>
+  <div class="sub-content">
+    <div class="sub-center-title">การคัดรับรองเอกสาร</div>
+    <div class="sub-profile-row">
+      <div class="sub-profile-avatar" id="certifyAvatar"></div>
+      <div class="sub-profile-name" id="certifyName">นาย สมชาย ใจดี</div>
+    </div>
+    <div class="sub-section-label">ทะเบียนราษฎร</div>
+    <div class="sub-list-box">
+      <div class="sub-cert-item">
+        <div class="sub-list-icon blue"><i class="fa-solid fa-eye"></i></div>
+        <div class="sub-list-text"><h4>คัดรับรองรายการบุคคล (ท.ร.14/1)</h4><p>รายการทะเบียนราษฎร</p></div>
+      </div>
+      <div class="sub-cert-item">
+        <div class="sub-list-icon blue"><i class="fa-solid fa-eye"></i></div>
+        <div class="sub-list-text"><h4>คัดรับรองรายการประวัติบุคคล (ท.ร.12/2)</h4><p>ข้อมูลทะเบียนประวัติราษฎร</p></div>
+      </div>
+      <div class="sub-cert-item">
+        <div class="sub-list-icon blue"><i class="fa-solid fa-eye"></i></div>
+        <div class="sub-list-text"><h4>ทะเบียนการเกิด (ท.ร.1/ก)</h4><p>รายการทะเบียนคนเกิด (สูติบัตร)</p></div>
+      </div>
+    </div>
+    <div class="sub-copyright">
+      <div>สงวนลิขสิทธิ์ © 2566</div>
+      <div>สำนักบริหารการทะเบียน กรมการปกครอง</div>
+      <div class="version"><i class="fa-solid fa-mobile-screen-button"></i> 2.2.4</div>
+    </div>
+  </div>
+</div>
+
+<!-- การแจ้งย้ายที่อยู่ -->
+<div id="page-move-address" class="sub-page">
+  <div class="sub-header">
+    <button class="sub-back-btn" onclick="closeSubPage('page-move-address')"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="sub-title">การแจ้งย้ายที่อยู่</div>
+  </div>
+  <div class="sub-content">
+    <div class="move-card">
+      <div class="move-card-banner">การแจ้งย้ายที่อยู่ด้วยตนเอง</div>
+      <div class="move-label">ระบุเลขประจำตัวประชาชนเจ้าบ้าน (ย้ายเข้า)</div>
+      <input type="text" class="move-input" id="moveIdInput" placeholder="ระบุเลขประจำตัวประชาชน" inputmode="numeric" maxlength="13">
+      <div class="move-btn-row">
+        <button class="move-btn-send" id="moveBtnSend" onclick="sendMoveRequest()">
+          ส่งคำร้องขอเจ้าบ้าน <i class="fa-solid fa-paper-plane"></i>
+        </button>
+        <button class="move-btn-new" onclick="resetMoveRequest()">
+          ทำรายการใหม่ <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+      <div class="move-status-label">สถานะ :</div>
+      <div class="move-status-box" id="moveStatusBox">กรุณาระบุเลขประจำตัวประชาชนเจ้าบ้าน (ย้ายเข้า)</div>
+    </div>
+    <div class="move-banner-img">
+      <i class="fa-solid fa-dove"></i>
+      <h3>สำมะโนประชากร</h3>
+      <p><span>กรมการปกครอง</span><span>กระทรวงมหาดไทย</span></p>
+    </div>
+  </div>
+</div>
 
   <script>
     (function setupAppSwitcherPrivacy() {
@@ -3119,7 +3301,6 @@ function closeSubPage(pageId) {
 }
 
 function openCheckRequest() { 
-  alert('DEBUG: openCheckRequest called');
   openSubPage('page-check-request'); 
 }
 function openCertifyDoc()   { openSubPage('page-certify-doc'); }
@@ -3232,6 +3413,63 @@ function resetMoveRequest() {
         document.getElementById('scanVideo').srcObject = null;
       }
     }
+    /* ===== 3 หน้าย่อย ===== */
+function syncSubPageProfile() {
+  const avatarEl = document.getElementById('avatarImg');
+  const bg = avatarEl ? avatarEl.style.backgroundImage : '';
+  const nameEl = document.querySelector('.user-text h1');
+  const name = nameEl ? nameEl.textContent.trim() : 'นาย สมชาย ใจดี';
+  ['checkReqAvatar', 'certifyAvatar'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && bg && bg !== 'none') el.style.backgroundImage = bg;
+  });
+  ['checkReqName', 'certifyName'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = name;
+  });
+}
+function openSubPage(pageId) {
+  try { syncSubPageProfile(); } catch (e) { console.error(e); }
+  const page = document.getElementById(pageId);
+  if (!page) { alert('ไม่พบหน้า: ' + pageId); return; }
+  page.classList.add('active');
+  const resetBtn = document.querySelector('.reset-btn');
+  if (resetBtn) resetBtn.style.opacity = '0';
+}
+function closeSubPage(pageId) {
+  const page = document.getElementById(pageId);
+  if (page) page.classList.remove('active');
+  const resetBtn = document.querySelector('.reset-btn');
+  if (resetBtn) resetBtn.style.opacity = '1';
+}
+function openCheckRequest() { openSubPage('page-check-request'); }
+function openCertifyDoc()   { openSubPage('page-certify-doc'); }
+function openMoveAddress()  { openSubPage('page-move-address'); resetMoveRequest(); }
+
+function sendMoveRequest() {
+  const input = document.getElementById('moveIdInput');
+  const statusBox = document.getElementById('moveStatusBox');
+  const val = input.value.trim();
+  if (val.length !== 13 || !/^\d{13}$/.test(val)) {
+    statusBox.textContent = 'กรุณาระบุเลขประจำตัวประชาชนเจ้าบ้านให้ครบ 13 หลัก';
+    statusBox.style.color = '#d32f2f';
+    return;
+  }
+  statusBox.style.color = '#555';
+  statusBox.textContent = 'กำลังตรวจสอบข้อมูล...';
+  setTimeout(() => {
+    statusBox.textContent = 'ไม่พบข้อมูลเจ้าบ้านในระบบ (Demo) — กรุณาตรวจสอบเลขบัตรอีกครั้ง';
+  }, 900);
+}
+function resetMoveRequest() {
+  const input = document.getElementById('moveIdInput');
+  const statusBox = document.getElementById('moveStatusBox');
+  if (input) input.value = '';
+  if (statusBox) {
+    statusBox.textContent = 'กรุณาระบุเลขประจำตัวประชาชนเจ้าบ้าน (ย้ายเข้า)';
+    statusBox.style.color = '#555';
+  }
+}
   </script>
 </body>
 </html>
